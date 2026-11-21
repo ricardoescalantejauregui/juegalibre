@@ -1,0 +1,14 @@
+{
+  "name": "JuegaLibre — Juegos gratis",
+  "short_name": "JuegaLibre",
+  "description": "Juegos arcade gratuitos para jugar y descubrir en América Latina.",
+  "lang": "es-419",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0d18",
+  "theme_color": "#0b0d18",
+  "icons": [
+    { "src": "/logo-mark.svg", "sizes": "any 192x192 512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="92" viewBox="0 0 360 92" role="img" aria-labelledby="title desc">
+  <title id="title">JuegaLibre</title>
+  <desc id="desc">Logotipo con un botón de juego color lima y el nombre JuegaLibre.</desc>
+  <rect x="4" y="9" width="72" height="72" rx="21" fill="#d1fb72"/>
+  <path d="M31 27v36l29-18z" fill="#12151c"/>
+  <text x="94" y="62" fill="#f7f7fb" font-family="Arial,sans-serif" font-size="41" font-weight="700" letter-spacing="-2">Juega</text>
+  <text x="201" y="62" fill="#a989ff" font-family="Arial,sans-serif" font-size="41" font-weight="700" letter-spacing="-2">Libre</text>
+  <circle cx="316" cy="57" r="4" fill="#d1fb72"/>
+</svg>

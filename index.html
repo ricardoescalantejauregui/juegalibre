@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d18">
+  <meta name="description" content="Descubre juegos arcade gratuitos para jugar en tu navegador o descargar. Juegos independientes en español para toda América Latina.">
+  <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <title>JuegaLibre — Juegos arcade gratis para jugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="JuegaLibre inicio"><span class="brand-mark">▶</span> juega<span>libre</span><i>.</i></a>
+    <nav class="main-nav" aria-label="Principal"><a class="active" href="#explorar">Explorar</a><a href="#categorias">Categorías</a><a href="#comunidad">Comunidad</a></nav>
+    <div class="top-actions"><button class="icon-button" aria-label="Buscar" id="focus-search">⌕</button><button class="login" id="login-button">Iniciar sesión</button><button class="join" id="signup-button">Crear cuenta <span>↗</span></button><a class="admin-link hidden" id="admin-link" href="admin.html">CMS</a><button class="menu-button" aria-label="Abrir menú">☰</button></div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> TU PRÓXIMA PARTIDA EMPIEZA AQUÍ</div><h1 id="hero-title"><span id="hero-title-main">Juega algo</span><br><em id="hero-title-highlight">increíble.</em></h1><p id="hero-description">Descubre juegos independientes para jugar al instante o descargar. Gratis, sin vueltas y hechos por gente como tú.</p>
+        <div class="hero-actions"><a class="button primary" href="#explorar">Explorar juegos <span>→</span></a><a class="button secondary" href="#publicar">Publica tu juego <span>＋</span></a></div>
+        <div class="hero-proof"><div class="avatars"><b>J</b><b>M</b><b>R</b><b>+</b></div><span><strong>Una comunidad que crea y juega</strong><br>Siempre hay algo nuevo por descubrir</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración de una aventura fantástica">
+        <div class="art-glow"></div><div class="art-grid"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="planet"></div><div class="moon"></div><div class="mountain back"></div><div class="mountain front"></div><div class="hero-character"><div class="hood"></div><div class="face"></div><div class="body"></div><div class="sword"></div></div>
+        <div class="art-caption"><span class="caption-icon">✦</span><span><small>DESTACADO DE LA SEMANA</small><strong>Faros de Lunaria</strong></span><span class="play-round">▶</span></div><div class="art-tag">NUEVO JUEGO</div>
+      </div>
+      <div class="hero-bottom"><span>INDIE GAMES · GRANDES AVENTURAS</span><div class="slide-dots"><i class="selected"></i><i></i><i></i></div><span>01 <b>/</b> 03</span></div>
+    </section>
+
+    <section class="explore section-wrap" id="explorar">
+      <div class="section-heading"><div><div class="kicker">TU PRÓXIMO JUEGO FAVORITO</div><h2>¿Qué quieres jugar?</h2></div><a class="text-link" href="#catalogo">Ver todos los juegos <span>→</span></a></div>
+      <div class="search-row"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Busca un juego, género o creador..." autocomplete="off"><kbd>⌘ K</kbd></label><button class="filter-button" id="filter-toggle">☷ <span>Filtros</span><b>＋</b></button></div>
+      <div class="chips" id="categorias"><button class="chip selected" data-filter="Todos">✦ Todos</button><button class="chip" data-filter="Aventura">◈ Aventura</button><button class="chip" data-filter="Puzzle">▧ Puzzle</button><button class="chip" data-filter="Acción">✹ Acción</button><button class="chip" data-filter="Arcade">◉ Arcade</button><button class="chip" data-filter="Estrategia">⌘ Estrategia</button><button class="chip" data-filter="Narrativa">▤ Narrativa</button><button class="chip" data-filter="Multijugador">♧ Multijugador</button></div>
+      <div class="games-grid" id="catalogo">
+        <article class="game-card" data-genre="Aventura" data-name="Faros de Lunaria"><div class="game-art lunaria"><span class="game-badge">NUEVO</span><span class="art-title">LUNARIA<small>THE LAST LIGHT</small></span><div class="tiny-moon"></div><div class="tiny-silhouette"></div><button class="card-play" aria-label="Jugar Faros de Lunaria">▶</button></div><div class="card-info"><div><h3>Faros de Lunaria</h3><p>por <b>nubeazul</b></p></div><span class="rating">★ 4.9</span></div><div class="card-meta"><span>◈ Aventura</span><span class="play-type">▶ En navegador</span></div></article>
+        <article class="game-card" data-genre="Puzzle" data-name="Burbujas de otro mundo"><div class="game-art bubbles"><span class="art-title">BUBBLE<br>ODYSSEY</span><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><button class="card-play" aria-label="Jugar Burbujas de otro mundo">▶</button></div><div class="card-info"><div><h3>Burbujas de otro mundo</h3><p>por <b>pixelmango</b></p></div><span class="rating">★ 4.8</span></div><div class="card-meta"><span>▧ Puzzle</span><span class="play-type">▶ En navegador</span></div></article>
+        <article class="game-card" data-genre="Acción" data-name="Último circuito"><div class="game-art circuit"><span class="game-badge hot">POPULAR</span><span class="art-title">LAST<br><i>CIRCUIT</i></span><div class="neon-ring"></div><div class="runner"></div><button class="card-play" aria-label="Jugar Último circuito">▶</button></div><div class="card-info"><div><h3>Último circuito</h3><p>por <b>cero_gravedad</b></p></div><span class="rating">★ 4.7</span></div><div class="card-meta"><span>✹ Acción</span><span class="play-type download">↓ Descargar</span></div></article>
+        <article class="game-card" data-genre="Arcade" data-name="Jardín diminuto"><div class="game-art garden"><span class="art-title">tiny<br>garden</span><div class="flower f1">✿</div><div class="flower f2">✿</div><div class="flower f3">✿</div><button class="card-play" aria-label="Jugar Jardín diminuto">▶</button></div><div class="card-info"><div><h3>Jardín diminuto</h3><p>por <b>mora.studio</b></p></div><span class="rating">★ 4.9</span></div><div class="card-meta"><span>◉ Arcade</span><span class="play-type">▶ En navegador</span></div></article>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>No encontramos juegos con esa búsqueda. Prueba con otra palabra o categoría.</div>
+      <div class="load-more-wrap"><button class="load-more" id="load-more">Cargar más juegos <span>↓</span></button></div>
+    </section>
+
+    <section class="creator-banner" id="publicar"><div class="creator-spark">✦</div><div><div class="kicker">ESTE ESPACIO TAMBIÉN ES TUYO</div><h2>¿Creaste un juego?<br><span id="creator-highlight">El mundo quiere jugarlo.</span></h2><p>Compártelo gratis con una comunidad que disfruta descubrir nuevas ideas.</p></div><a class="button dark-button" href="admin.html">Publica un juego desde el CMS <span>↗</span></a><div class="banner-orb"></div></section>
+    <section class="community-strip" id="comunidad"><span class="community-icon">✧</span><p>Juegos hechos con cariño, <strong>descubiertos por curiosidad.</strong></p><a href="#publicar">Conoce la comunidad <span>→</span></a></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">▶</span> juega<span>libre</span><i>.</i></a><span>Un hogar para juegos independientes.</span><div><a href="#comunidad">Acerca de</a><a href="#publicar">Publicar un juego</a><a href="privacidad.html">Privacidad</a><a href="#" id="privacy-settings">Preferencias</a></div><small>© 2026 JuegaLibre</small></footer>
+
+  <div class="consent-banner" id="consent-banner" hidden><div><strong>Tu privacidad importa</strong><p>La analítica opcional registra país aproximado, dispositivo, navegador y sistema operativo. JuegaLibre no guarda tu IP ni solicita GPS.</p></div><div class="consent-actions"><button id="consent-reject">Solo lo necesario</button><button id="consent-accept">Aceptar analítica</button></div></div>
+  <dialog id="auth-dialog" class="auth-dialog"><form id="auth-form"><button class="dialog-close" type="button" aria-label="Cerrar" id="auth-close">×</button><div class="kicker">JUEGALIBRE</div><h2 id="auth-title">Crea tu cuenta gratis</h2><p id="auth-intro">Crea una cuenta para formar parte de la comunidad JuegaLibre.</p><label>Correo electrónico<input id="auth-email" type="email" required autocomplete="email"></label><label>Contraseña<input id="auth-password" type="password" required minlength="10" autocomplete="new-password"><small>Al menos 10 caracteres.</small></label><label class="terms-row"><input id="auth-terms" type="checkbox" required><span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a> y las <a href="terminos.html" target="_blank">condiciones de uso</a>.</span></label><a class="forgot-password hidden" id="forgot-password" href="#">¿Olvidaste tu contraseña?</a><div class="auth-message" id="auth-message" role="status"></div><button class="button primary auth-submit" id="auth-submit">Crear cuenta gratis</button><button class="switch-auth" type="button" id="auth-switch">Ya tengo una cuenta</button></form></dialog>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
