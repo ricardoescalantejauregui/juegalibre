@@ -1,0 +1,64 @@
+# Análisis de seguridad con Snyk (10-dic-2026).
+#
+# - codigo: análisis estático del código propio (Snyk Code). Corre cada lunes y a mano, no en
+#   cada PR, para no agotar las pruebas mensuales del plan gratuito de Snyk.
+# Necesita el secreto SNYK_TOKEN; sin él, el flujo avisa y no falla. Falla solo si Snyk encuentra
+# vulnerabilidades altas o críticas; si Snyk no puede completar el análisis (límite del plan,
+# red), deja un aviso.
+name: Snyk
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: snyk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  token:
+    name: Revisar SNYK_TOKEN
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      disponible: ${{ steps.revisar.outputs.disponible }}
+    steps:
+      - id: revisar
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -n "$SNYK_TOKEN" ]; then
+            echo "disponible=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Falta el secreto SNYK_TOKEN; Snyk no analizó este repositorio."
+            echo "disponible=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  codigo:
+    name: Código (Snyk Code)
+    needs: token
+    if: needs.token.outputs.disponible == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: snyk/actions/setup@11b673cfb4b0dc0d860a1323caa199d54950dcce  # master, 10-dic-2026
+      - name: Código propio
+        run: |
+          set +e
+          snyk code test --severity-threshold=high
+          resultado=$?
+          set -e
+          if [ "$resultado" -eq 1 ]; then
+            echo "::error::Snyk encontró vulnerabilidades altas o críticas en el código propio."
+            exit 1
+          fi
+          if [ "$resultado" -ne 0 ]; then
+            echo "::warning::Snyk no pudo completar el análisis (el código propio, código $resultado). Revisa el límite del plan o el token."
+          fi
